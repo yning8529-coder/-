@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星語 - 星座全方位解析與占卜</title>
+  <meta name="description" content="探索 12 星座性格特質、愛情契合度與每日運勢。精美動態星空背景，最專業的星座解析網站。">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Dynamic Starry Canvas Background -->
+  <canvas id="space-canvas"></canvas>
+
+  <!-- Nebula Ambient Lights -->
+  <div class="nebula-glow nebula-1"></div>
+  <div class="nebula-glow nebula-2"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L14.8 8.6L22 9.2L16.5 14L18.2 21L12 17.2L5.8 21L7.5 14L2 9.2L9.2 8.6L12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span>星語 STELLAR</span>
+      </a>
+      
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="#hero" class="active">首頁</a></li>
+        <li><a href="#zodiacs">十二星座解析</a></li>
+        <li><a href="#compatibility">星座配對契合</a></li>
+        <li><a href="#fortune">今日運勢占卜</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Landing Section -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-title-container">
+      <h1>開啟星啟迪之門</h1>
+    </div>
+    <p class="hero-description">
+      深入星辰奧秘，揭示黃道十二星座的本質。探索您的性格特質、尋求真愛配對契合度，並在星光流轉中抽取您的每日專屬星語。
+    </p>
+    <div class="hero-buttons">
+      <a href="#zodiacs" class="btn btn-primary">
+        <i class="fa-solid fa-compass-drafting"></i> 探索十二星座
+      </a>
+      <a href="#fortune" class="btn btn-secondary">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> 每日運勢占卜
+      </a>
+    </div>
+  </section>
+
+  <!-- 12 Zodiac Signs Grid Section -->
+  <section id="zodiacs">
+    <h2 class="section-title">黃道十二星座</h2>
+    <p class="section-subtitle">點選您的星座，開啟性格、愛情、事業與健康等各維度的全方位深度解析。</p>
+    
+    <!-- JavaScript will dynamically render cards here -->
+    <div class="zodiac-grid">
+      <div style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+        <p>星軌引導中，請稍候...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zodiac Compatibility Section -->
+  <section id="compatibility">
+    <h2 class="section-title">星座配對計算器</h2>
+    <p class="section-subtitle">挑選雙方的星座，分析你們在戀愛、友情與事業上的化學反應與契合指數。</p>
+    
+    <div class="compatibility-box">
+      <div class="selector-container">
+        <!-- Sign Selector A -->
+        <div class="selector-side">
+          <label for="match-sign-a">第一方星座</label>
+          <div id="match-icon-a" class="selector-icon-display">
+            <i class="fa-solid fa-sparkles" style="font-size: 2rem; color: rgba(255,255,255,0.15);"></i>
+          </div>
+          <select id="match-sign-a" class="select-dropdown">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <!-- Visual Linking Line -->
+        <div class="compatibility-line-connector">
+          <div class="connector-pulse"></div>
+        </div>
+
+        <!-- Sign Selector B -->
+        <div class="selector-side">
+          <label for="match-sign-b">第二方星座</label>
+          <div id="match-icon-b" class="selector-icon-display">
+            <i class="fa-solid fa-sparkles" style="font-size: 2rem; color: rgba(255,255,255,0.15);"></i>
+          </div>
+          <select id="match-sign-b" class="select-dropdown">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="match-btn-container">
+        <button id="btn-calculate-match" class="btn btn-primary btn-large">
+          <i class="fa-solid fa-heart-pulse"></i> 開始契合度分析
+        </button>
+      </div>
+
+      <!-- Match Results display -->
+      <div class="match-result-container">
+        <div class="match-header-result">
+          <!-- Love Score -->
+          <div class="match-score-radial">
+            <div class="radial-progress" id="score-match-love" data-value="0">
+              <svg viewBox="0 0 120 120">
+                <circle class="bg-circle" cx="60" cy="60" r="50"/>
+                <circle class="progress-circle" cx="60" cy="60" r="50" style="stroke: var(--color-fire);"/>
+              </svg>
+              <div class="progress-text">0%</div>
+            </div>
+            <span class="match-score-label"><i class="fa-solid fa-heart" style="color: var(--color-fire);"></i> 愛情契合度</span>
+          </div>
+
+          <!-- Friendship Score -->
+          <div class="match-score-radial">
+            <div class="radial-progress" id="score-match-friend" data-value="0">
+              <svg viewBox="0 0 120 120">
+                <circle class="bg-circle" cx="60" cy="60" r="50"/>
+                <circle class="progress-circle" cx="60" cy="60" r="50" style="stroke: var(--color-earth);"/>
+              </svg>
+              <div class="progress-text">0%</div>
+            </div>
+            <span class="match-score-label"><i class="fa-solid fa-user-group" style="color: var(--color-earth);"></i> 友情共鳴度</span>
+          </div>
+
+          <!-- Work Score -->
+          <div class="match-score-radial">
+            <div class="radial-progress" id="score-match-work" data-value="0">
+              <svg viewBox="0 0 120 120">
+                <circle class="bg-circle" cx="60" cy="60" r="50"/>
+                <circle class="progress-circle" cx="60" cy="60" r="50" style="stroke: var(--color-air);"/>
+              </svg>
+              <div class="progress-text">0%</div>
+            </div>
+            <span class="match-score-label"><i class="fa-solid fa-briefcase" style="color: var(--color-air);"></i> 工作默契度</span>
+          </div>
+        </div>
+
+        <!-- Text verdict summary -->
+        <div class="match-score-desc">
+          <h3 id="match-verdict-title">分析結果載入中...</h3>
+          <p id="match-verdict-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Fortune Tarot Section -->
+  <section id="fortune">
+    <h2 class="section-title">今日運勢占卜</h2>
+    <p class="section-subtitle">選擇您的星宮，並觸摸/點擊星塔牌，汲取繁星今天給您的指引能量與幸運秘鑰。</p>
+
+    <!-- Dropdown selection row -->
+    <div class="fortune-setup-row">
+      <label for="fortune-zodiac-select"><i class="fa-solid fa-star"></i> 您的星座：</label>
+      <select id="fortune-zodiac-select" class="select-dropdown">
+        <!-- Populated via JS -->
+      </select>
+    </div>
+
+    <div class="daily-fortune-layout">
+      <!-- 3D Tarot Flip Card -->
+      <div class="tarot-card-container">
+        <div class="tarot-card">
+          <!-- Back Side -->
+          <div class="card-side card-back">
+            <div class="card-back-ornament">
+              <svg class="card-back-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/>
+                <path d="M12 2L12 22M2 12L22 12M5 5L19 19M5 19L19 5"/>
+              </svg>
+              <div class="card-back-text">REVEAL</div>
+            </div>
+          </div>
+          
+          <!-- Front Side -->
+          <div class="card-side card-front">
+            <div class="card-front-header">
+              <h4 id="card-zodiac-title">星座</h4>
+              <span id="card-zodiac-date" class="card-front-date">Date</span>
+            </div>
+            <div class="card-front-icon" id="card-icon-container">
+              <!-- Dynamic Icon SVG -->
+            </div>
+            <h5 class="card-front-result-title">今日運勢</h5>
+            <div id="card-overall-txt" style="color: var(--accent-gold); font-size: 1.2rem; margin-bottom: 0.8rem;">★★★★★</div>
+            
+            <div class="card-front-indices">
+              <div class="card-front-index-item">
+                <span>愛情</span>
+                <span id="card-love-val" class="card-front-index-val">0%</span>
+              </div>
+              <div class="card-front-index-item">
+                <span>事業</span>
+                <span id="card-career-val" class="card-front-index-val">0%</span>
+              </div>
+              <div class="card-front-index-item">
+                <span>財運</span>
+                <span id="card-wealth-val" class="card-front-index-val">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail display panel -->
+      <div class="fortune-content-card">
+        <div class="fortune-card-header">
+          <h3 id="fortune-title">今日運勢解析</h3>
+          <span id="fortune-date" class="fortune-card-date">2026 年 06 月 10 日</span>
+        </div>
+
+        <div class="fortune-scores-row">
+          <!-- Overall -->
+          <div class="fortune-score-item">
+            <div class="fortune-score-meta">
+              <span>整體運勢</span>
+            </div>
+            <div class="fortune-score-bar">
+              <div class="fortune-score-fill" id="bar-overall" style="background: var(--accent-gold);"></div>
+            </div>
+          </div>
+          <!-- Love -->
+          <div class="fortune-score-item">
+            <div class="fortune-score-meta">
+              <span>愛情運勢</span>
+            </div>
+            <div class="fortune-score-bar">
+              <div class="fortune-score-fill" id="bar-love" style="background: var(--color-fire);"></div>
+            </div>
+          </div>
+          <!-- Career -->
+          <div class="fortune-score-item">
+            <div class="fortune-score-meta">
+              <span>事業學業</span>
+            </div>
+            <div class="fortune-score-bar">
+              <div class="fortune-score-fill" id="bar-career" style="background: var(--color-earth);"></div>
+            </div>
+          </div>
+          <!-- Wealth -->
+          <div class="fortune-score-item">
+            <div class="fortune-score-meta">
+              <span>財富運向</span>
+            </div>
+            <div class="fortune-score-bar">
+              <div class="fortune-score-fill" id="bar-wealth" style="background: var(--color-water);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paragraph horoscope prophecy -->
+        <div class="fortune-text-desc">
+          <h4>星運啟示：</h4>
+          <p id="fortune-text-paragraph">請翻開星卡，獲取您的星軌啟發內容。</p>
+        </div>
+
+        <!-- Daily lucky list -->
+        <div class="fortune-lucky-grid">
+          <div class="fortune-lucky-card">
+            <div class="fortune-lucky-lbl"><i class="fa-solid fa-palette"></i> 幸運顏色</div>
+            <div class="fortune-lucky-val" id="fortune-lucky-color">-</div>
+          </div>
+          <div class="fortune-lucky-card">
+            <div class="fortune-lucky-lbl"><i class="fa-solid fa-hashtag"></i> 幸運數字</div>
+            <div class="fortune-lucky-val" id="fortune-lucky-num">-</div>
+          </div>
+          <div class="fortune-lucky-card">
+            <div class="fortune-lucky-lbl"><i class="fa-solid fa-compass"></i> 幸運方位</div>
+            <div class="fortune-lucky-val" id="fortune-lucky-direction">-</div>
+          </div>
+          <div class="fortune-lucky-card">
+            <div class="fortune-lucky-lbl"><i class="fa-solid fa-clock"></i> 吉時能量</div>
+            <div class="fortune-lucky-val" id="fortune-lucky-time">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Horoscope View Dialog (Glassmorphism Overlay Modal) -->
+  <div class="modal-overlay" id="details-modal">
+    <div class="modal-container">
+      <button class="modal-close" aria-label="Close details window">&times;</button>
+      
+      <!-- Header Area -->
+      <div class="modal-header">
+        <div class="modal-header-icon" id="modal-icon-container">
+          <!-- Icon will be injected here -->
+        </div>
+        <div class="modal-header-info">
+          <h2 id="modal-zodiac-name">星座</h2>
+          <p id="modal-zodiac-english" style="color: var(--text-secondary); font-family: var(--font-mystical); letter-spacing: 1px;">English Name</p>
+          <div class="modal-meta-row">
+            <span class="modal-meta-item">
+              <i class="fa-solid fa-calendar-days"></i> 日期範圍：<strong id="modal-zodiac-date">-</strong>
+            </span>
+            <span class="modal-meta-item">
+              <i class="fa-solid fa-circle-nodes"></i> 守護星曜：<strong id="modal-zodiac-ruler">-</strong>
+            </span>
+            <span id="modal-zodiac-element" class="element-badge">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Buttons Navigation -->
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="personality">性格特質</button>
+        <button class="tab-btn" data-tab="love">愛情關係</button>
+        <button class="tab-btn" data-tab="career">事業發展</button>
+        <button class="tab-btn" data-tab="health">健康分析</button>
+        <button class="tab-btn" data-tab="lucky">幸運要素</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="modal-body">
+        
+        <!-- Personality Tab -->
+        <div class="tab-pane active" id="tab-personality">
+          <div class="trait-scores-container">
+            <!-- Love circular chart -->
+            <div class="trait-score-card">
+              <div class="radial-progress" id="circle-love" data-value="0">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="36"/>
+                  <circle class="progress-circle" cx="40" cy="40" r="36"/>
+                </svg>
+                <div class="progress-text">0%</div>
+              </div>
+              <span class="trait-score-title">戀愛能量</span>
+            </div>
+
+            <!-- Career circular chart -->
+            <div class="trait-score-card">
+              <div class="radial-progress" id="circle-career" data-value="0">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="36"/>
+                  <circle class="progress-circle" cx="40" cy="40" r="36"/>
+                </svg>
+                <div class="progress-text">0%</div>
+              </div>
+              <span class="trait-score-title">事業格局</span>
+            </div>
+
+            <!-- Wealth circular chart -->
+            <div class="trait-score-card">
+              <div class="radial-progress" id="circle-wealth" data-value="0">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="36"/>
+                  <circle class="progress-circle" cx="40" cy="40" r="36"/>
+                </svg>
+                <div class="progress-text">0%</div>
+              </div>
+              <span class="trait-score-title">財星守護</span>
+            </div>
+
+            <!-- Health circular chart -->
+            <div class="trait-score-card">
+              <div class="radial-progress" id="circle-health" data-value="0">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="36"/>
+                  <circle class="progress-circle" cx="40" cy="40" r="36"/>
+                </svg>
+                <div class="progress-text">0%</div>
+              </div>
+              <span class="trait-score-title">身心活力</span>
+            </div>
+          </div>
+
+          <h3>性格優缺點</h3>
+          <p>
+            <strong>優勢特質：</strong> <span id="trait-strengths">-</span>
+            <br>
+            <strong>潛在盲區：</strong> <span id="trait-weaknesses">-</span>
+          </p>
+
+          <h3>性格深度剖析</h3>
+          <p id="trait-desc-p">-</p>
+        </div>
+
+        <!-- Love Tab -->
+        <div class="tab-pane" id="tab-love">
+          <h3>戀愛態度與情感模式</h3>
+          <p id="tab-love-content">-</p>
+        </div>
+
+        <!-- Career Tab -->
+        <div class="tab-pane" id="tab-career">
+          <h3>工作風格與合適職業</h3>
+          <p id="tab-career-content">-</p>
+        </div>
+
+        <!-- Health Tab -->
+        <div class="tab-pane" id="tab-health">
+          <h3>健康指引與保養指南</h3>
+          <p id="tab-health-content">-</p>
+        </div>
+
+        <!-- Lucky Tab -->
+        <div class="tab-pane" id="tab-lucky">
+          <h3>星座幸運磁場要素</h3>
+          <div class="lucky-grid">
+            <div class="lucky-item">
+              <div class="lucky-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="lucky-text">
+                <span class="lucky-label">幸運數字</span>
+                <span class="lucky-val" id="lucky-num">-</span>
+              </div>
+            </div>
+            <div class="lucky-item">
+              <div class="lucky-icon"><i class="fa-solid fa-droplet"></i></div>
+              <div class="lucky-text">
+                <span class="lucky-label">幸運顏色</span>
+                <span class="lucky-val" id="lucky-col">-</span>
+              </div>
+            </div>
+            <div class="lucky-item">
+              <div class="lucky-icon"><i class="fa-solid fa-gem"></i></div>
+              <div class="lucky-text">
+                <span class="lucky-label">幸運寶石</span>
+                <span class="lucky-val" id="lucky-sto">-</span>
+              </div>
+            </div>
+            <div class="lucky-item">
+              <div class="lucky-icon"><i class="fa-solid fa-compass"></i></div>
+              <div class="lucky-text">
+                <span class="lucky-label">幸運方位</span>
+                <span class="lucky-val" id="lucky-dir">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Area -->
+  <footer>
+    <div class="footer-logo">星語 STELLAR</div>
+    <div class="footer-tagline">"Star Dust in Our Veins, Star Light in Our Eyes."</div>
+    <div class="footer-copy">
+      &copy; 2026 星語 STELLAR 星座全方位解析. All rights reserved. 
+      <br>本網站內容以占星象性學為基礎，作為休閒娛樂與自我探索之參考。
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="zodiac-icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
